@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <linearGradient id="cyberBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090514"/>
+      <stop offset="50%" stop-color="#14062B"/>
+      <stop offset="100%" stop-color="#041226"/>
+    </linearGradient>
+    <radialGradient id="cyberLight" cx="60%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.4"/>
+      <stop offset="50%" stop-color="#8B5CF6" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#cyberBg)"/>
+  <rect width="800" height="800" fill="url(#cyberLight)"/>
+  <!-- Grid overlay -->
+  <path d="M0,200 L800,200 M0,400 L800,400 M0,600 L800,600 M200,0 L200,800 M400,0 L400,800 M600,0 L600,800" stroke="#8B5CF6" stroke-width="0.75" opacity="0.15"/>
+  <!-- Futuristic Visor / Portrait Iconography -->
+  <g transform="translate(400, 370)">
+    <circle cx="0" cy="0" r="180" fill="#0C0B1E" stroke="#8B5CF6" stroke-width="3" filter="drop-shadow(0 0 25px rgba(139,92,246,0.5))"/>
+    <!-- Cyber Visor -->
+    <path d="M-110,-20 Q0,-60 110,-20 Q0,40 -110,-20 Z" fill="#00F0FF" opacity="0.85" filter="drop-shadow(0 0 15px #00F0FF)"/>
+    <rect x="-90" y="-8" width="180" height="4" fill="#FFFFFF" opacity="0.9"/>
+    <!-- Neon Headphones silhouette -->
+    <path d="M-150,0 C-150,-130 150,-130 150,0" fill="none" stroke="#EC4899" stroke-width="12" stroke-linecap="round" filter="drop-shadow(0 0 15px #EC4899)"/>
+    <rect x="-170" y="-30" width="35" height="70" rx="16" fill="#8B5CF6" stroke="#00F0FF" stroke-width="2"/>
+    <rect x="135" y="-30" width="35" height="70" rx="16" fill="#8B5CF6" stroke="#00F0FF" stroke-width="2"/>
+  </g>
+  <text x="400" y="640" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="30" fill="#FFFFFF" text-anchor="middle">NEON CYBER ART</text>
+  <text x="400" y="678" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="16" fill="#00F0FF" text-anchor="middle" letter-spacing="3">AI GENERATION &amp; 4K RETOUCH</text>
+</svg>

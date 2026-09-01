@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <linearGradient id="appBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070A18"/>
+      <stop offset="100%" stop-color="#140826"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#appBg)"/>
+  <!-- Dual Phone Mockups -->
+  <g transform="translate(180, 130)">
+    <!-- Phone 1 (Main Dashboard) -->
+    <rect x="0" y="0" width="220" height="440" rx="32" fill="#0B0D1B" stroke="#00D2FF" stroke-width="4" filter="drop-shadow(0 0 25px rgba(0,210,255,0.3))"/>
+    <rect x="70" y="14" width="80" height="10" rx="5" fill="#1E293B"/>
+    <!-- App Header -->
+    <text x="25" y="55" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="15" fill="#FFFFFF">Song4U Hub</text>
+    <!-- Progress Card -->
+    <rect x="20" y="80" width="180" height="90" rx="14" fill="#131730" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text x="35" y="105" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="12" fill="#A855F7">Ваш трек: 85% готово</text>
+    <rect x="35" y="120" width="150" height="8" rx="4" fill="#22284D"/>
+    <rect x="35" y="120" width="125" height="8" rx="4" fill="#00D2FF"/>
+    <text x="35" y="150" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="#94A3B8">Етап: Студійне зведення</text>
+    <!-- Player Card -->
+    <rect x="20" y="185" width="180" height="130" rx="14" fill="#131730"/>
+    <circle cx="60" cy="225" r="24" fill="#8B5CF6"/>
+    <text x="95" y="222" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11" fill="#FFFFFF">Подих Незламних</text>
+    <text x="95" y="238" font-family="Plus Jakarta Sans, sans-serif" font-size="9" fill="#67E8F9">Чернетка v2.1</text>
+    <!-- Waveform simulation -->
+    <rect x="35" y="270" width="6" height="20" rx="3" fill="#8B5CF6"/>
+    <rect x="47" y="260" width="6" height="35" rx="3" fill="#00D2FF"/>
+    <rect x="59" y="265" width="6" height="28" rx="3" fill="#8B5CF6"/>
+    <rect x="71" y="255" width="6" height="42" rx="3" fill="#00D2FF"/>
+    <rect x="83" y="270" width="6" height="18" rx="3" fill="#8B5CF6"/>
+    <rect x="95" y="262" width="6" height="30" rx="3" fill="#00D2FF"/>
+  </g>
+  
+  <g transform="translate(420, 180)">
+    <!-- Phone 2 (Chat & Stems) -->
+    <rect x="0" y="0" width="200" height="400" rx="28" fill="#0B0D1B" stroke="#EC4899" stroke-width="3" opacity="0.95" filter="drop-shadow(0 0 20px rgba(236,72,153,0.3))"/>
+    <rect x="60" y="12" width="80" height="8" rx="4" fill="#1E293B"/>
+    <!-- Chat Bubbles -->
+    <rect x="15" y="55" width="130" height="45" rx="10" fill="#1E223D"/>
+    <text x="25" y="75" font-family="sans-serif" font-size="10" fill="#E2E8F0">Привіт! Послухав</text>
+    <text x="25" y="90" font-family="sans-serif" font-size="10" fill="#E2E8F0">чернетку — приспів вогонь!</text>
+    <rect x="55" y="115" width="130" height="45" rx="10" fill="#8B5CF6"/>
+    <text x="65" y="135" font-family="sans-serif" font-size="10" fill="#FFFFFF">Дякуємо! Додаємо гітару</text>
+    <text x="65" y="150" font-family="sans-serif" font-size="10" fill="#FFFFFF">і надсилаємо фінал 🔥</text>
+  </g>
+  
+  <text x="400" y="660" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="30" fill="#FFFFFF" text-anchor="middle">UI/UX ЗАСТОСУНКИ ТА СЕРВІСИ</text>
+  <text x="400" y="698" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="16" fill="#A855F7" text-anchor="middle" letter-spacing="3">IOS • ANDROID • WEB APPS</text>
+</svg>

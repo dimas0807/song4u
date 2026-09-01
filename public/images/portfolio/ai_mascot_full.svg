@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <linearGradient id="aiHeroBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#180B2B"/>
+      <stop offset="50%" stop-color="#05060D"/>
+      <stop offset="100%" stop-color="#05162A"/>
+    </linearGradient>
+    <radialGradient id="aiHalo" cx="50%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.6"/>
+      <stop offset="40%" stop-color="#00D2FF" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#05060D" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#aiHeroBg)"/>
+  <circle cx="400" cy="380" r="320" fill="url(#aiHalo)"/>
+  
+  <!-- Robot Mascot Character Body -->
+  <g transform="translate(400, 380)">
+    <!-- Purple Hoodie -->
+    <path d="M-130,120 Q0,80 130,120 L160,280 L-160,280 Z" fill="#581C87" stroke="#A855F7" stroke-width="4"/>
+    <text x="0" y="210" font-family="Plus Jakarta Sans, sans-serif" font-weight="900" font-size="28" fill="#FFFFFF" text-anchor="middle" letter-spacing="3">SONG4U</text>
+    <text x="0" y="235" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="12" fill="#38BDF8" text-anchor="middle" letter-spacing="4">CREATE. SHARE. SHINE.</text>
+    
+    <!-- Robot Head / Helmet -->
+    <rect x="-95" y="-95" width="190" height="190" rx="60" fill="#0C0E1E" stroke="#8B5CF6" stroke-width="6" filter="drop-shadow(0 0 25px rgba(139,92,246,0.6))"/>
+    
+    <!-- Neon Blue Eyes & Smile Screen -->
+    <!-- Winking Left Eye -->
+    <path d="M-55,-10 Q-35,-35 -15,-10" fill="none" stroke="#00D2FF" stroke-width="9" stroke-linecap="round" filter="drop-shadow(0 0 10px #00D2FF)"/>
+    <!-- Glowing Round Right Eye -->
+    <ellipse cx="40" cy="-20" rx="18" ry="24" fill="#00D2FF" filter="drop-shadow(0 0 15px #00D2FF)"/>
+    <!-- Cheerful Smile -->
+    <path d="M-30,30 Q0,65 30,30" fill="none" stroke="#00D2FF" stroke-width="8" stroke-linecap="round" filter="drop-shadow(0 0 10px #00D2FF)"/>
+    
+    <!-- Neon Headphones on Mascot -->
+    <path d="M-105,-20 C-105,-130 105,-130 105,-20" fill="none" stroke="#EC4899" stroke-width="16" stroke-linecap="round" filter="drop-shadow(0 0 20px #EC4899)"/>
+    <rect x="-135" y="-55" width="35" height="90" rx="18" fill="#8B5CF6" stroke="#00D2FF" stroke-width="3"/>
+    <rect x="100" y="-55" width="35" height="90" rx="18" fill="#8B5CF6" stroke="#00D2FF" stroke-width="3"/>
+  </g>
+  
+  <text x="400" y="700" font-family="Plus Jakarta Sans, sans-serif" font-weight="900" font-size="32" fill="#FFFFFF" text-anchor="middle">SONG4U CYBER MASCOT</text>
+  <text x="400" y="740" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="16" fill="#00D2FF" text-anchor="middle" letter-spacing="4">AI BRAND AMBASSADOR</text>
+</svg>
