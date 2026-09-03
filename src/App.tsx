@@ -34,7 +34,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#05060D] text-white flex flex-col selection:bg-purple-600 selection:text-white font-sans antialiased overflow-x-hidden">
+    <div className="min-h-screen bg-[#05060D] text-white flex flex-col selection:bg-purple-600 selection:text-white font-sans antialiased">
       
       {/* 1. Header Navigation (Головна, Послуги, Про нас, Контакти) */}
       <Header

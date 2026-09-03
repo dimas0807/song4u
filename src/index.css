@@ -36,9 +36,9 @@ body {
 
 /* Studio Glass Card effects */
 .glass-panel {
-  background: rgba(11, 13, 24, 0.7);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(11, 13, 24, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -69,6 +69,25 @@ body {
 .neon-border-cyan {
   border-color: rgba(6, 182, 212, 0.5);
   box-shadow: 0 0 15px rgba(6, 182, 212, 0.25);
+}
+
+/* Hardware-accelerated GPU ambient glow helpers */
+.gpu-layer {
+  transform: translateZ(0);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.ambient-glow-purple {
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.25) 0%, rgba(139, 92, 246, 0.08) 45%, transparent 70%);
+}
+
+.ambient-glow-cyan {
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.25) 0%, rgba(6, 182, 212, 0.08) 45%, transparent 70%);
+}
+
+.ambient-glow-combo {
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.22) 0%, rgba(6, 182, 212, 0.14) 40%, transparent 70%);
 }
 
 /* Audio waveform animated bars */

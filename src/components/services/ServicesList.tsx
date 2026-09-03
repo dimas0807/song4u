@@ -13,8 +13,8 @@ export const ServicesList: React.FC<ServicesListProps> = ({ onOpenDetails }) => 
     <section id="services" className="relative py-20 lg:py-28 overflow-hidden">
       
       {/* Glow elements */}
-      <div className="absolute top-1/3 left-0 w-96 h-96 bg-purple-900/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-0 w-96 h-96 bg-cyan-900/15 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/3 left-0 w-96 h-96 ambient-glow-purple rounded-full pointer-events-none gpu-layer" />
+      <div className="absolute bottom-10 right-0 w-96 h-96 ambient-glow-cyan rounded-full pointer-events-none gpu-layer" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         

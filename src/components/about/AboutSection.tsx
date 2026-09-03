@@ -28,8 +28,8 @@ export const AboutSection: React.FC = () => {
     <section id="about" className="relative py-20 lg:py-28 overflow-hidden bg-[#05060D]">
       
       {/* Ambient background glow */}
-      <div className="absolute top-1/4 left-10 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-96 h-96 bg-cyan-600/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/4 left-10 w-96 h-96 ambient-glow-purple rounded-full pointer-events-none gpu-layer" />
+      <div className="absolute bottom-10 right-10 w-96 h-96 ambient-glow-cyan rounded-full pointer-events-none gpu-layer" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -38,7 +38,7 @@ export const AboutSection: React.FC = () => {
           <div className="lg:col-span-5 relative flex justify-center">
             
             {/* Ambient Shadow Box */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-purple-600/30 to-cyan-500/30 rounded-3xl blur-2xl transform scale-95" />
+            <div className="absolute inset-0 ambient-glow-combo rounded-3xl transform scale-95 pointer-events-none gpu-layer" />
 
             <div className="relative w-full max-w-md rounded-3xl overflow-hidden border border-white/15 bg-[#090C1A] shadow-2xl group">
               <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#05060D]">

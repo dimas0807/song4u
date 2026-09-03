@@ -14,9 +14,9 @@ export const Hero: React.FC<HeroProps> = ({ onSelectService }) => {
     <section id="hero" className="relative min-h-[90vh] pt-28 pb-12 flex flex-col justify-between overflow-hidden">
       
       {/* Background Neon Ambient Glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] sm:w-[900px] h-[500px] bg-hero-glow rounded-full blur-[100px] pointer-events-none opacity-80" />
-      <div className="absolute top-12 right-10 w-72 h-72 bg-purple-600/15 rounded-full blur-[90px] pointer-events-none" />
-      <div className="absolute bottom-20 left-10 w-80 h-80 bg-cyan-500/15 rounded-full blur-[90px] pointer-events-none" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] sm:w-[900px] h-[500px] ambient-glow-combo rounded-full pointer-events-none opacity-80 gpu-layer" />
+      <div className="absolute top-12 right-10 w-72 h-72 ambient-glow-purple rounded-full pointer-events-none gpu-layer" />
+      <div className="absolute bottom-20 left-10 w-80 h-80 ambient-glow-cyan rounded-full pointer-events-none gpu-layer" />
       
       {/* Subtle Background Grid */}
       <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" />

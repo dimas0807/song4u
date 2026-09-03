@@ -7,16 +7,16 @@ export const OwnProjectsSection: React.FC = () => {
     <section className="relative py-20 lg:py-28 overflow-hidden bg-[#04060E]">
       
       {/* Background ambient lighting */}
-      <div className="absolute top-1/3 left-1/4 w-[600px] h-[350px] bg-purple-900/15 rounded-full blur-[130px] pointer-events-none" />
-      <div className="absolute bottom-10 right-1/4 w-[500px] h-[300px] bg-cyan-900/15 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-1/3 left-1/4 w-[600px] h-[350px] ambient-glow-purple rounded-full pointer-events-none gpu-layer" />
+      <div className="absolute bottom-10 right-1/4 w-[500px] h-[300px] ambient-glow-cyan rounded-full pointer-events-none gpu-layer" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        <div className="relative p-8 sm:p-12 lg:p-16 rounded-3xl bg-gradient-to-b from-[#0B0F26] via-[#090C1F] to-[#070916] border border-cyan-500/30 shadow-2xl backdrop-blur-xl overflow-hidden">
+        <div className="relative p-8 sm:p-12 lg:p-16 rounded-3xl bg-gradient-to-b from-[#0B0F26] via-[#090C1F] to-[#070916] border border-cyan-500/30 shadow-2xl backdrop-blur-md overflow-hidden">
           
           {/* Subtle Ambient Rings */}
-          <div className="absolute top-0 right-0 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute top-0 right-0 w-80 h-80 ambient-glow-cyan rounded-full pointer-events-none gpu-layer" />
+          <div className="absolute bottom-0 left-0 w-80 h-80 ambient-glow-purple rounded-full pointer-events-none gpu-layer" />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             

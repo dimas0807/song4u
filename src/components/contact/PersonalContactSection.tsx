@@ -7,7 +7,7 @@ export const PersonalContactSection: React.FC = () => {
     <section className="relative py-16 lg:py-24 overflow-hidden bg-[#05060D]">
       
       {/* Background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-cyan-900/10 rounded-full blur-[110px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] ambient-glow-cyan rounded-full pointer-events-none gpu-layer" />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         

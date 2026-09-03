@@ -24,8 +24,8 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService }) => {
   return (
     <footer id="contacts" className="relative bg-[#04050A] border-t border-white/10 pt-16 pb-24 md:pb-16 overflow-hidden">
       {/* Background glow accents */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-purple-900/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-cyan-900/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 left-1/4 w-96 h-96 ambient-glow-purple rounded-full pointer-events-none gpu-layer" />
+      <div className="absolute bottom-0 right-1/4 w-96 h-96 ambient-glow-cyan rounded-full pointer-events-none gpu-layer" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         

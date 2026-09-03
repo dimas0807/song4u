@@ -7,14 +7,14 @@ export const FinalCTASection: React.FC = () => {
     <section className="relative py-20 lg:py-32 overflow-hidden bg-[#05060D]">
       
       {/* Intense Background Glow Mesh */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] sm:w-[1100px] h-[500px] bg-gradient-radial from-purple-600/25 via-cyan-500/15 to-transparent rounded-full blur-[130px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] sm:w-[1100px] h-[500px] ambient-glow-combo rounded-full pointer-events-none gpu-layer" />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="relative p-8 sm:p-14 lg:p-16 rounded-3xl bg-gradient-to-b from-[#0C1028]/95 via-[#090C1F]/90 to-[#060814]/95 border border-purple-500/30 shadow-2xl backdrop-blur-2xl text-center overflow-hidden">
+        <div className="relative p-8 sm:p-14 lg:p-16 rounded-3xl bg-gradient-to-b from-[#0C1028]/95 via-[#090C1F]/90 to-[#060814]/95 border border-purple-500/30 shadow-2xl backdrop-blur-md text-center overflow-hidden">
           
           {/* Subtle Ambient Background Ring */}
-          <div className="absolute -top-24 -right-24 w-72 h-72 bg-cyan-500/20 rounded-full blur-2xl pointer-events-none" />
-          <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-purple-500/20 rounded-full blur-2xl pointer-events-none" />
+          <div className="absolute -top-24 -right-24 w-72 h-72 ambient-glow-cyan rounded-full pointer-events-none gpu-layer" />
+          <div className="absolute -bottom-24 -left-24 w-72 h-72 ambient-glow-purple rounded-full pointer-events-none gpu-layer" />
 
           {/* Top Badge */}
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-500/15 border border-purple-500/30 text-xs font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-300 to-cyan-300 mb-6">
