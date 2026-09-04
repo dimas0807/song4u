@@ -3,7 +3,7 @@ import { Send, Music, Camera, Video, Scissors, Code, Smartphone, Bot, ExternalLi
 import { BRAND } from '../../data/brandInfo';
 import { scrollToSection } from '../../utils/helpers';
 import type { ServiceId } from '../../types';
-import { FEATURE_FLAGS } from '../../config/features';
+import { MUSIC_ORDER_MODULE_ENABLED } from '../../config/features';
 
 interface FooterProps {
   onSelectService?: (id: ServiceId) => void;
@@ -13,7 +13,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService }) => {
   const currentYear = new Date().getFullYear();
 
   const servicesList = [
-    ...(FEATURE_FLAGS.enableMusicOrder ? [{ id: 'music', name: 'Музика на замовлення', icon: Music }] : []),
+    ...(MUSIC_ORDER_MODULE_ENABLED ? [{ id: 'music', name: 'Музика на замовлення', icon: Music }] : []),
     { id: 'photo', name: 'Фото та обробка', icon: Camera },
     { id: 'video', name: 'Відео та ролики', icon: Video },
     { id: 'montage', name: 'Монтаж відео', icon: Scissors },
@@ -82,6 +82,10 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService }) => {
                   <li key={srv.id}>
                     <button
                       onClick={() => {
+                        if (srv.id === 'music' && !MUSIC_ORDER_MODULE_ENABLED) {
+                          scrollToSection('services');
+                          return;
+                        }
                         if (onSelectService) onSelectService(srv.id as ServiceId);
                         else scrollToSection('services');
                       }}

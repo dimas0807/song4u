@@ -3,7 +3,7 @@ import { Send, X, Home, Sparkles, Info, Phone, Music, Camera, Video, Scissors, C
 import { BRAND } from '../../data/brandInfo';
 import { scrollToSection } from '../../utils/helpers';
 import type { ServiceId } from '../../types';
-import { FEATURE_FLAGS } from '../../config/features';
+import { MUSIC_ORDER_MODULE_ENABLED } from '../../config/features';
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -23,6 +23,12 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, onSelec
 
   const handleServiceClick = (id: ServiceId) => {
     onClose();
+    if (id === 'music' && !MUSIC_ORDER_MODULE_ENABLED) {
+      setTimeout(() => {
+        scrollToSection('services');
+      }, 150);
+      return;
+    }
     if (onSelectService) {
       onSelectService(id);
     } else {
@@ -40,7 +46,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, onSelec
   ];
 
   const allServiceCategories = [
-    ...(FEATURE_FLAGS.enableMusicOrder ? [{ id: 'music', label: 'Музика', icon: Music, color: 'text-purple-400' }] : []),
+    ...(MUSIC_ORDER_MODULE_ENABLED ? [{ id: 'music', label: 'Музика', icon: Music, color: 'text-purple-400' }] : []),
     { id: 'photo', label: 'Фото', icon: Camera, color: 'text-cyan-400' },
     { id: 'video', label: 'Відео', icon: Video, color: 'text-pink-400' },
     { id: 'montage', label: 'Монтаж', icon: Scissors, color: 'text-emerald-400' },

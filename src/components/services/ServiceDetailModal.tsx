@@ -6,7 +6,7 @@ import {
 import type { ServiceItem } from '../../types';
 import { BRAND } from '../../data/brandInfo';
 import { audioSynth } from '../../utils/audioSynth';
-import { FEATURE_FLAGS } from '../../config/features';
+import { MUSIC_ORDER_MODULE_ENABLED } from '../../config/features';
 
 interface ServiceDetailModalProps {
   service: ServiceItem | null;
@@ -24,15 +24,16 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
 
   // Close on Escape key
   useEffect(() => {
+    if (!service || (service.id === 'music' && !MUSIC_ORDER_MODULE_ENABLED)) {
+      return;
+    }
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         handleClose();
       }
     };
-    if (service) {
-      document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', handleKeyDown);
-    }
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
     return () => {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
@@ -47,7 +48,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
     onClose();
   };
 
-  if (!service || (service.id === 'music' && !FEATURE_FLAGS.enableMusicOrder)) return null;
+  if (!service || (service.id === 'music' && !MUSIC_ORDER_MODULE_ENABLED)) return null;
 
   const handleToggleAudio = () => {
     if (isPlayingAudio) {

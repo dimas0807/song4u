@@ -3,7 +3,7 @@ import { Sparkles } from 'lucide-react';
 import { SERVICES_DATA } from '../../data/servicesData';
 import { ServiceCard } from './ServiceCard';
 import type { ServiceItem } from '../../types';
-import { FEATURE_FLAGS } from '../../config/features';
+import { MUSIC_ORDER_MODULE_ENABLED } from '../../config/features';
 
 interface ServicesListProps {
   onOpenDetails: (service: ServiceItem) => void;
@@ -11,7 +11,7 @@ interface ServicesListProps {
 
 export const ServicesList: React.FC<ServicesListProps> = ({ onOpenDetails }) => {
   const activeServices = SERVICES_DATA.filter(
-    (service) => service.id !== 'music' || FEATURE_FLAGS.enableMusicOrder
+    (service) => service.id !== 'music' || MUSIC_ORDER_MODULE_ENABLED
   );
 
   return (

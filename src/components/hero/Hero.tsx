@@ -4,7 +4,7 @@ import { BRAND } from '../../data/brandInfo';
 import { scrollToSection } from '../../utils/helpers';
 import { QuickCategories } from './QuickCategories';
 import type { ServiceId } from '../../types';
-import { FEATURE_FLAGS } from '../../config/features';
+import { MUSIC_ORDER_MODULE_ENABLED } from '../../config/features';
 
 interface HeroProps {
   onSelectService: (id: ServiceId) => void;
@@ -138,16 +138,20 @@ export const Hero: React.FC<HeroProps> = ({ onSelectService }) => {
               <div className="p-4 sm:p-5 flex items-center justify-between border-t border-white/10 bg-[#080A16]">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-purple-600/20 border border-purple-500/40 flex items-center justify-center text-purple-300">
-                    <Mic className="w-5 h-5" />
+                    {MUSIC_ORDER_MODULE_ENABLED ? <Mic className="w-5 h-5" /> : <Sparkles className="w-5 h-5 text-cyan-300" />}
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-white">Музика, Відео, Сайти &amp; AI</h4>
-                    <p className="text-xs text-studio-gray-muted">Створюємо нові проєкти</p>
+                    <h4 className="text-sm font-bold text-white">
+                      {MUSIC_ORDER_MODULE_ENABLED ? 'Музика, Відео, Сайти & AI' : 'Креативні напрямки'}
+                    </h4>
+                    <p className="text-xs text-studio-gray-muted">
+                      {MUSIC_ORDER_MODULE_ENABLED ? 'Створюємо нові проєкти' : 'Фото, Відео, Сайти & AI'}
+                    </p>
                   </div>
                 </div>
 
                 <button
-                  onClick={() => FEATURE_FLAGS.enableMusicOrder ? onSelectService('music') : scrollToSection('services')}
+                  onClick={() => MUSIC_ORDER_MODULE_ENABLED ? onSelectService('music') : scrollToSection('services')}
                   className="px-3 py-1.5 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 text-xs font-semibold transition-colors"
                 >
                   Послуги →

@@ -15,19 +15,19 @@ import { FinalCTASection } from './components/cta/FinalCTASection';
 import { SERVICES_DATA } from './data/servicesData';
 import type { ServiceId, ServiceItem } from './types';
 import { scrollToSection } from './utils/helpers';
-import { FEATURE_FLAGS } from './config/features';
+import { MUSIC_ORDER_MODULE_ENABLED } from './config/features';
 
 export function App() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
 
   const handleSelectServiceById = (id: ServiceId) => {
-    if (id === 'music' && !FEATURE_FLAGS.enableMusicOrder) {
+    if (id === 'music' && !MUSIC_ORDER_MODULE_ENABLED) {
       scrollToSection('services');
       return;
     }
     const service = SERVICES_DATA.find((s) => s.id === id);
-    if (service) {
+    if (service && (service.id !== 'music' || MUSIC_ORDER_MODULE_ENABLED)) {
       setSelectedService(service);
     } else {
       scrollToSection('services');
@@ -35,7 +35,7 @@ export function App() {
   };
 
   const handleOpenServiceDetails = (service: ServiceItem) => {
-    if (service.id === 'music' && !FEATURE_FLAGS.enableMusicOrder) {
+    if (service.id === 'music' && !MUSIC_ORDER_MODULE_ENABLED) {
       scrollToSection('services');
       return;
     }
@@ -63,7 +63,7 @@ export function App() {
         {/* 1) Hero & Quick Categories */}
         <Hero onSelectService={handleSelectServiceById} />
 
-        {/* 2) Services Section ("Що ми створюємо" - 7 directions) */}
+        {/* 2) Services Section ("Що ми створюємо" - 6 active directions) */}
         <ServicesList onOpenDetails={handleOpenServiceDetails} />
 
         {/* 3) Experience & Numbers ("Досвід, який уже за нами" - 1000+ works) */}
@@ -91,11 +91,13 @@ export function App() {
       {/* 5. Mobile Sticky Telegram CTA Button */}
       <MobileStickyCTA />
 
-      {/* 6. Service Deep-Dive Modal */}
-      <ServiceDetailModal
-        service={selectedService}
-        onClose={() => setSelectedService(null)}
-      />
+      {/* 6. Service Deep-Dive Modal (Strictly disabled for music when MUSIC_ORDER_MODULE_ENABLED is false) */}
+      {selectedService && (selectedService.id !== 'music' || MUSIC_ORDER_MODULE_ENABLED) && (
+        <ServiceDetailModal
+          service={selectedService}
+          onClose={() => setSelectedService(null)}
+        />
+      )}
 
     </div>
   );

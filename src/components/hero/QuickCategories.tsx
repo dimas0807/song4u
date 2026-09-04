@@ -2,7 +2,7 @@ import React from 'react';
 import { Headphones, Camera, Video, Scissors, Code, Smartphone, Bot } from 'lucide-react';
 import type { ServiceId } from '../../types';
 import { scrollToSection } from '../../utils/helpers';
-import { FEATURE_FLAGS } from '../../config/features';
+import { MUSIC_ORDER_MODULE_ENABLED } from '../../config/features';
 
 interface QuickCategoriesProps {
   onSelectService: (id: ServiceId) => void;
@@ -10,7 +10,7 @@ interface QuickCategoriesProps {
 
 export const QuickCategories: React.FC<QuickCategoriesProps> = ({ onSelectService }) => {
   const allCategories = [
-    ...(FEATURE_FLAGS.enableMusicOrder
+    ...(MUSIC_ORDER_MODULE_ENABLED
       ? [
           {
             id: 'music',
