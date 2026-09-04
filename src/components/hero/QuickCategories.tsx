@@ -2,14 +2,25 @@ import React from 'react';
 import { Headphones, Camera, Video, Scissors, Code, Smartphone, Bot } from 'lucide-react';
 import type { ServiceId } from '../../types';
 import { scrollToSection } from '../../utils/helpers';
+import { FEATURE_FLAGS } from '../../config/features';
 
 interface QuickCategoriesProps {
   onSelectService: (id: ServiceId) => void;
 }
 
 export const QuickCategories: React.FC<QuickCategoriesProps> = ({ onSelectService }) => {
-  const categories = [
-    { id: 'music', label: 'Музика', icon: Headphones, emoji: '🎧', glowColor: 'hover:border-purple-500/60 hover:shadow-neon-purple text-purple-300' },
+  const allCategories = [
+    ...(FEATURE_FLAGS.enableMusicOrder
+      ? [
+          {
+            id: 'music',
+            label: 'Музика',
+            icon: Headphones,
+            emoji: '🎧',
+            glowColor: 'hover:border-purple-500/60 hover:shadow-neon-purple text-purple-300',
+          },
+        ]
+      : []),
     { id: 'photo', label: 'Фото', icon: Camera, emoji: '📸', glowColor: 'hover:border-cyan-500/60 hover:shadow-neon-cyan text-cyan-300' },
     { id: 'video', label: 'Відео', icon: Video, emoji: '🎬', glowColor: 'hover:border-pink-500/60 hover:shadow-[0_0_20px_rgba(236,72,153,0.4)] text-pink-300' },
     { id: 'montage', label: 'Монтаж', icon: Scissors, emoji: '✂️', glowColor: 'hover:border-emerald-500/60 hover:shadow-[0_0_20px_rgba(16,185,129,0.4)] text-emerald-300' },
@@ -39,7 +50,7 @@ export const QuickCategories: React.FC<QuickCategoriesProps> = ({ onSelectServic
 
       {/* Horizontal Scroll on mobile / Flex wrap on desktop */}
       <div className="flex items-center gap-2.5 sm:gap-3 overflow-x-auto pb-2 sm:pb-0 scrollbar-none no-scrollbar snap-x">
-        {categories.map((cat) => {
+        {allCategories.map((cat) => {
           return (
             <button
               key={cat.id}

@@ -3,12 +3,17 @@ import { Sparkles } from 'lucide-react';
 import { SERVICES_DATA } from '../../data/servicesData';
 import { ServiceCard } from './ServiceCard';
 import type { ServiceItem } from '../../types';
+import { FEATURE_FLAGS } from '../../config/features';
 
 interface ServicesListProps {
   onOpenDetails: (service: ServiceItem) => void;
 }
 
 export const ServicesList: React.FC<ServicesListProps> = ({ onOpenDetails }) => {
+  const activeServices = SERVICES_DATA.filter(
+    (service) => service.id !== 'music' || FEATURE_FLAGS.enableMusicOrder
+  );
+
   return (
     <section id="services" className="relative py-20 lg:py-28 overflow-hidden">
       
@@ -34,9 +39,9 @@ export const ServicesList: React.FC<ServicesListProps> = ({ onOpenDetails }) => 
           </p>
         </div>
 
-        {/* Services Grid (7 items) */}
+        {/* Services Grid (6 active items when music is disabled, forming a balanced 3x2 grid) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {SERVICES_DATA.map((service) => (
+          {activeServices.map((service) => (
             <ServiceCard 
               key={service.id} 
               service={service} 

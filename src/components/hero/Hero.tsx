@@ -4,6 +4,7 @@ import { BRAND } from '../../data/brandInfo';
 import { scrollToSection } from '../../utils/helpers';
 import { QuickCategories } from './QuickCategories';
 import type { ServiceId } from '../../types';
+import { FEATURE_FLAGS } from '../../config/features';
 
 interface HeroProps {
   onSelectService: (id: ServiceId) => void;
@@ -146,7 +147,7 @@ export const Hero: React.FC<HeroProps> = ({ onSelectService }) => {
                 </div>
 
                 <button
-                  onClick={() => onSelectService('music')}
+                  onClick={() => FEATURE_FLAGS.enableMusicOrder ? onSelectService('music') : scrollToSection('services')}
                   className="px-3 py-1.5 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 text-xs font-semibold transition-colors"
                 >
                   Послуги →

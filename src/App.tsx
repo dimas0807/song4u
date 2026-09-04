@@ -15,12 +15,17 @@ import { FinalCTASection } from './components/cta/FinalCTASection';
 import { SERVICES_DATA } from './data/servicesData';
 import type { ServiceId, ServiceItem } from './types';
 import { scrollToSection } from './utils/helpers';
+import { FEATURE_FLAGS } from './config/features';
 
 export function App() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
 
   const handleSelectServiceById = (id: ServiceId) => {
+    if (id === 'music' && !FEATURE_FLAGS.enableMusicOrder) {
+      scrollToSection('services');
+      return;
+    }
     const service = SERVICES_DATA.find((s) => s.id === id);
     if (service) {
       setSelectedService(service);
@@ -30,6 +35,10 @@ export function App() {
   };
 
   const handleOpenServiceDetails = (service: ServiceItem) => {
+    if (service.id === 'music' && !FEATURE_FLAGS.enableMusicOrder) {
+      scrollToSection('services');
+      return;
+    }
     setSelectedService(service);
   };
 

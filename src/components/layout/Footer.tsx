@@ -3,6 +3,7 @@ import { Send, Music, Camera, Video, Scissors, Code, Smartphone, Bot, ExternalLi
 import { BRAND } from '../../data/brandInfo';
 import { scrollToSection } from '../../utils/helpers';
 import type { ServiceId } from '../../types';
+import { FEATURE_FLAGS } from '../../config/features';
 
 interface FooterProps {
   onSelectService?: (id: ServiceId) => void;
@@ -12,7 +13,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService }) => {
   const currentYear = new Date().getFullYear();
 
   const servicesList = [
-    { id: 'music', name: 'Музика на замовлення', icon: Music },
+    ...(FEATURE_FLAGS.enableMusicOrder ? [{ id: 'music', name: 'Музика на замовлення', icon: Music }] : []),
     { id: 'photo', name: 'Фото та обробка', icon: Camera },
     { id: 'video', name: 'Відео та ролики', icon: Video },
     { id: 'montage', name: 'Монтаж відео', icon: Scissors },

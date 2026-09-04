@@ -3,6 +3,7 @@ import { Send, X, Home, Sparkles, Info, Phone, Music, Camera, Video, Scissors, C
 import { BRAND } from '../../data/brandInfo';
 import { scrollToSection } from '../../utils/helpers';
 import type { ServiceId } from '../../types';
+import { FEATURE_FLAGS } from '../../config/features';
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -38,8 +39,8 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, onSelec
     { label: 'Контакти', target: 'contacts', icon: Phone },
   ];
 
-  const serviceCategories = [
-    { id: 'music', label: 'Музика', icon: Music, color: 'text-purple-400' },
+  const allServiceCategories = [
+    ...(FEATURE_FLAGS.enableMusicOrder ? [{ id: 'music', label: 'Музика', icon: Music, color: 'text-purple-400' }] : []),
     { id: 'photo', label: 'Фото', icon: Camera, color: 'text-cyan-400' },
     { id: 'video', label: 'Відео', icon: Video, color: 'text-pink-400' },
     { id: 'montage', label: 'Монтаж', icon: Scissors, color: 'text-emerald-400' },
@@ -109,7 +110,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, onSelec
               Напрямки студії
             </span>
             <div className="grid grid-cols-2 gap-2">
-              {serviceCategories.map((s) => {
+              {allServiceCategories.map((s) => {
                 const Icon = s.icon;
                 return (
                   <button
