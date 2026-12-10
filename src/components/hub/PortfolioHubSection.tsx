@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import {
-  Code2,
   ExternalLink,
   Gamepad2,
   Globe,
@@ -44,8 +43,8 @@ export const PortfolioHubSection: React.FC = () => {
       : PORTFOLIO_PROJECTS.filter((p) => p.category === activeFilter);
 
   return (
-    <section id="portfolio" className="relative py-7 sm:py-9">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6">
+    <section id="portfolio" className="relative py-6 sm:py-8">
+      <div className="max-w-5xl mx-auto px-3.5 sm:px-6">
         {/* Header + Filter Pills */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
           <div>
@@ -60,7 +59,7 @@ export const PortfolioHubSection: React.FC = () => {
           <div
             role="tablist"
             aria-label="Фільтр проєктів"
-            className="inline-flex items-center gap-1 p-1 rounded-2xl bg-white/[0.04] border border-white/10 self-start sm:self-auto"
+            className="inline-flex flex-wrap items-center gap-1 p-1 rounded-2xl bg-white/[0.04] border border-white/10 self-start sm:self-auto"
           >
             {filterTabs.map((tab) => {
               const isActive = activeFilter === tab.id;
@@ -71,7 +70,7 @@ export const PortfolioHubSection: React.FC = () => {
                   aria-selected={isActive}
                   type="button"
                   onClick={() => setActiveFilter(tab.id)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+                  className={`touch-manipulation px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                     isActive
                       ? 'bg-purple-600/80 text-white shadow-sm'
                       : 'text-studio-gray-text hover:text-white'
@@ -158,14 +157,14 @@ export const PortfolioHubSection: React.FC = () => {
                       </span>
                     </a>
 
-                    {(project.url || project.repoUrl) && (
+                    {project.url && (
                       <a
-                        href={project.url ?? project.repoUrl}
+                        href={project.url}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 font-medium text-studio-gray-text hover:text-white transition-colors"
                       >
-                        <span>{project.url ? 'Відкрити сайт' : 'GitHub'}</span>
+                        <span>Відкрити сайт</span>
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
                     )}
@@ -176,72 +175,50 @@ export const PortfolioHubSection: React.FC = () => {
           })}
         </div>
 
-        {/* All Official Links Row */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        {/* Official Social Links (TikTok + Telegram only, no GitHub) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <a
             href={BRAND.tiktok.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-between p-3.5 rounded-2xl bg-[#090C1B]/90 border border-white/10 hover:border-pink-400/45 transition-colors group"
+            className="touch-manipulation flex items-center justify-between p-3.5 rounded-2xl bg-[#090C1B]/90 border border-white/10 hover:border-pink-400/45 transition-colors group"
           >
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-pink-500/15 border border-pink-500/30 text-pink-300 flex items-center justify-center">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-pink-500/15 border border-pink-500/30 text-pink-300 flex items-center justify-center flex-shrink-0">
                 <UserPlus className="w-4 h-4" />
               </div>
-              <div>
-                <span className="text-xs font-bold text-white block">
+              <div className="min-w-0">
+                <span className="text-xs sm:text-sm font-bold text-white block truncate">
                   TikTok {BRAND.tiktok.username}
                 </span>
-                <span className="text-[11px] text-studio-gray-muted">
+                <span className="text-[11px] text-studio-gray-muted block truncate">
                   Підписатися на канал і стріми
                 </span>
               </div>
             </div>
-            <ExternalLink className="w-4 h-4 text-studio-gray-muted group-hover:text-pink-300 transition-colors" />
+            <ExternalLink className="w-4 h-4 text-studio-gray-muted group-hover:text-pink-300 transition-colors flex-shrink-0" />
           </a>
 
           <a
             href={BRAND.telegram.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-between p-3.5 rounded-2xl bg-[#090C1B]/90 border border-white/10 hover:border-cyan-400/45 transition-colors group"
+            className="touch-manipulation flex items-center justify-between p-3.5 rounded-2xl bg-[#090C1B]/90 border border-white/10 hover:border-cyan-400/45 transition-colors group"
           >
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 flex items-center justify-center">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 flex items-center justify-center flex-shrink-0">
                 <Send className="w-4 h-4" />
               </div>
-              <div>
-                <span className="text-xs font-bold text-white block">
+              <div className="min-w-0">
+                <span className="text-xs sm:text-sm font-bold text-white block truncate">
                   Telegram {BRAND.telegram.username}
                 </span>
-                <span className="text-[11px] text-studio-gray-muted">
-                  Замовлення, ідеї та зв’язок
+                <span className="text-[11px] text-studio-gray-muted block truncate">
+                  Замовлення, реклама та зв’язок
                 </span>
               </div>
             </div>
-            <ExternalLink className="w-4 h-4 text-studio-gray-muted group-hover:text-cyan-300 transition-colors" />
-          </a>
-
-          <a
-            href={BRAND.github.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-between p-3.5 rounded-2xl bg-[#090C1B]/90 border border-white/10 hover:border-purple-400/45 transition-colors group"
-          >
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-300 flex items-center justify-center">
-                <Code2 className="w-4 h-4" />
-              </div>
-              <div>
-                <span className="text-xs font-bold text-white block">
-                  GitHub / {BRAND.github.username}
-                </span>
-                <span className="text-[11px] text-studio-gray-muted">
-                  Репозиторії сайтів і розробок
-                </span>
-              </div>
-            </div>
-            <ExternalLink className="w-4 h-4 text-studio-gray-muted group-hover:text-purple-300 transition-colors" />
+            <ExternalLink className="w-4 h-4 text-studio-gray-muted group-hover:text-cyan-300 transition-colors flex-shrink-0" />
           </a>
         </div>
       </div>

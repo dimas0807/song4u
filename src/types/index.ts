@@ -45,7 +45,7 @@ export interface ServiceItem {
   telegramMessage: string;
 }
 
-export type QuickOrderAccent = 'cyan' | 'purple' | 'pink' | 'emerald';
+export type QuickOrderAccent = 'cyan' | 'purple' | 'pink' | 'emerald' | 'amber';
 
 export interface QuickOrderItem {
   id: string;
@@ -53,8 +53,9 @@ export interface QuickOrderItem {
   subtitle: string;
   priceLabel: string;
   suggestedAmount?: number;
+  isNegotiable?: boolean;
   badge?: string;
-  iconName: 'ListMusic' | 'Mic' | 'Gift' | 'HeartHandshake' | 'Gamepad2';
+  iconName: 'ListMusic' | 'MessageCircleHeart' | 'Cake' | 'Mic' | 'Megaphone';
   accent: QuickOrderAccent;
   inputLabel: string;
   inputPlaceholder: string;
@@ -74,7 +75,6 @@ export interface PortfolioProject {
   tags: string[];
   iconName: 'Gamepad2' | 'Music' | 'Globe' | 'ShoppingBag' | 'Sparkles';
   url?: string;
-  repoUrl?: string;
   telegramMessage: string;
 }
 

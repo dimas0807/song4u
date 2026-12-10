@@ -1,11 +1,11 @@
 export const BRAND = {
   name: 'Song4U',
-  positioning: 'Креативна студія та ігри для TikTok',
-  slogan: 'Ігри для TikTok, музика, сайти та креатив',
+  positioning: 'Креативна дизайн-студія та ігри для TikTok',
+  slogan: 'Ігри для TikTok, музика, сайти та AI-контент',
   description:
-    'Офіційна сторінка Song4U із шапки профілю TikTok. Тут можна підтримати донатом, поставити трек у чергу, замовити голосове чи привітання, подивитися мої сайти й проєкти або написати особисто в Telegram.',
+    'Офіційна сторінка Song4U із шапки профілю TikTok. Тут можна підтримати символічним донатом, замовити трек у чергу, привіт у чат, привітання або рекламу, переглянути портфоліо й написати в Telegram.',
   subDescription:
-    'Створюємо інтерактивні ігри для TikTok, музику, відео, монтаж, сайти, застосунки та AI-контент.',
+    'Розробляємо інтерактивні ігри для TikTok, пишемо музику, редагуємо фото та відео з AI, створюємо сайти й застосунки.',
   formula: 'Ідея + Ігри + Музика + AI = Результат',
 
   donate: {
@@ -25,20 +25,13 @@ export const BRAND = {
     url: 'https://www.tiktok.com/@song4ua',
   },
 
-  github: {
-    username: 'dimas0807',
-    url: 'https://github.com/dimas0807',
-  },
-
   directions: [
-    { id: 'games', label: 'Ігри TikTok', icon: 'Gamepad2', emoji: '🎮' },
+    { id: 'games', label: 'Ігри для TikTok', icon: 'Gamepad2', emoji: '🎮' },
     { id: 'music', label: 'Музика', icon: 'Headphones', emoji: '🎧' },
+    { id: 'photo', label: 'Фото та AI', icon: 'Camera', emoji: '📸' },
+    { id: 'video', label: 'Відео, монтаж і AI', icon: 'Video', emoji: '🎬' },
     { id: 'websites', label: 'Сайти', icon: 'Code', emoji: '💻' },
-    { id: 'video', label: 'Відео', icon: 'Video', emoji: '🎬' },
-    { id: 'montage', label: 'Монтаж', icon: 'Scissors', emoji: '✂️' },
-    { id: 'photo', label: 'Фото', icon: 'Camera', emoji: '📸' },
     { id: 'apps', label: 'Застосунки', icon: 'Smartphone', emoji: '📱' },
-    { id: 'ai', label: 'AI-контент', icon: 'Bot', emoji: '🤖' },
   ],
 
   getTelegramLink: (customMessage?: string) => {

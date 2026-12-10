@@ -97,7 +97,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
       />
 
       {/* Modal Container */}
-      <div className="relative w-full max-w-4xl bg-[#090C1B] border border-white/15 rounded-3xl shadow-2xl overflow-hidden z-10 max-h-[92vh] flex flex-col my-auto">
+      <div className="relative w-full max-w-4xl bg-[#090C1B] border border-white/15 rounded-3xl shadow-2xl overflow-hidden z-10 max-h-[92dvh] flex flex-col my-auto">
         
         {/* Modal Top Sticky Bar */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#070914]/90 backdrop-blur-md sticky top-0 z-20">
