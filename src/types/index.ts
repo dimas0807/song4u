@@ -1,10 +1,11 @@
-export type ServiceId = 
-  | 'music' 
-  | 'photo' 
-  | 'video' 
-  | 'montage' 
-  | 'websites' 
-  | 'apps' 
+export type ServiceId =
+  | 'games'
+  | 'music'
+  | 'photo'
+  | 'video'
+  | 'montage'
+  | 'websites'
+  | 'apps'
   | 'ai';
 
 export interface ServiceProcessStep {
@@ -41,6 +42,39 @@ export interface ServiceItem {
   process: ServiceProcessStep[];
   examples: ServiceExample[];
   ctaText: string;
+  telegramMessage: string;
+}
+
+export type QuickOrderAccent = 'cyan' | 'purple' | 'pink' | 'emerald';
+
+export interface QuickOrderItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  priceLabel: string;
+  suggestedAmount?: number;
+  badge?: string;
+  iconName: 'ListMusic' | 'Mic' | 'Gift' | 'HeartHandshake' | 'Gamepad2';
+  accent: QuickOrderAccent;
+  inputLabel: string;
+  inputPlaceholder: string;
+  telegramPrefix: string;
+}
+
+export type ProjectCategory = 'all' | 'games' | 'sites' | 'studio';
+
+export interface PortfolioProject {
+  id: string;
+  title: string;
+  category: Exclude<ProjectCategory, 'all'>;
+  categoryLabel: string;
+  status: string;
+  statusTone: 'live' | 'active' | 'done';
+  description: string;
+  tags: string[];
+  iconName: 'Gamepad2' | 'Music' | 'Globe' | 'ShoppingBag' | 'Sparkles';
+  url?: string;
+  repoUrl?: string;
   telegramMessage: string;
 }
 

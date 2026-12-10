@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { 
-  X, Send, Headphones, Camera, Video, Scissors, Code, Smartphone, Bot, 
+  X, Send, Headphones, Camera, Video, Scissors, Code, Smartphone, Bot, Gamepad2,
   CheckCircle2, Play, Pause, Sparkles, Layers, Users
 } from 'lucide-react';
 import type { ServiceItem } from '../../types';
@@ -68,6 +68,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
 
   const getIcon = (iconName: string) => {
     switch (iconName) {
+      case 'Gamepad2': return Gamepad2;
       case 'Headphones': return Headphones;
       case 'Camera': return Camera;
       case 'Video': return Video;
@@ -82,7 +83,12 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
   const IconComponent = getIcon(service.iconName);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+      role="dialog"
+      aria-modal="true"
+      aria-label={service.title}
+    >
       
       {/* Dark Blur Backdrop */}
       <div 
